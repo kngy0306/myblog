@@ -118,6 +118,17 @@ body {
 .theme-toggle:not([hidden]) {
   display: inline-flex;
 }
+.grain-toggle:not([hidden]) {
+  display: inline-flex;
+}
+/* ザラつき背景がオフのときは単色背景にし、アイコンに斜線を出す。 */
+:root[data-grain="off"] body {
+  background-image: none;
+}
+.grain-toggle[aria-pressed="true"] .grain-off-slash {
+  display: none;
+}
+
 .theme-moon {
   display: var(--theme-moon);
 }

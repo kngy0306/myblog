@@ -66,11 +66,14 @@ const jsonLdString = JSON.stringify(jsonLdGraph).replace(/</g, "\\u003c");
     <meta charset="UTF-8" />
     <meta name="color-scheme" content="light dark" />
     <script is:inline>
-      // 描画前に保存したテーマを復元し、明るい画面のちらつきを防ぐ。
+      // 描画前に保存したテーマと背景設定を復元し、ちらつきを防ぐ。
       try {
         const theme = localStorage.getItem("color-scheme");
         if (theme === "light" || theme === "dark") {
           document.querySelector('meta[name="color-scheme"]').content = theme;
+        }
+        if (localStorage.getItem("background-grain") === "off") {
+          document.documentElement.dataset.grain = "off";
         }
       } catch {
         // 保存が制限されている場合はシステム設定を使用する。
