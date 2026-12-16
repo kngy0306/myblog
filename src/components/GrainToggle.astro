@@ -1,0 +1,70 @@
+<button
+  id="grain-toggle"
+  type="button"
+  hidden
+  aria-pressed="true"
+  aria-label="ザラつき背景"
+  title="ザラつき背景を切り替える"
+  class="grain-toggle items-center justify-center size-11 rounded-md cursor-pointer hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <g stroke="none">
+      <circle cx="6" cy="6" r="1.7"></circle>
+      <circle cx="12" cy="5" r="1.3"></circle>
+      <circle cx="18" cy="7" r="1.7"></circle>
+      <circle cx="8" cy="12" r="1.3"></circle>
+      <circle cx="15" cy="12" r="1.7"></circle>
+      <circle cx="5" cy="18" r="1.3"></circle>
+      <circle cx="11" cy="18" r="1.7"></circle>
+      <circle cx="18" cy="17" r="1.3"></circle>
+    </g>
+    <path class="grain-off-slash" d="M4 4l16 16" fill="none"></path>
+  </svg>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#grain-toggle");
+  const root = document.documentElement;
+
+  if (button) {
+    const apply = (enabled: boolean) => {
+      if (enabled) delete root.dataset.grain;
+      else root.dataset.grain = "off";
+      button.setAttribute("aria-pressed", String(enabled));
+    };
+
+    apply(root.dataset.grain !== "off");
+
+    button.addEventListener("click", () => {
+      const enabled = root.dataset.grain === "off";
+      apply(enabled);
+      try {
+        if (enabled) localStorage.removeItem("background-grain");
+        else localStorage.setItem("background-grain", "off");
+      } catch {
+        // 保存できなくても、このページでの切り替えは適用する。
+      }
+    });
+
+    // 他のタブでの切り替えにも追従する。
+    window.addEventListener("storage", (event) => {
+      if (event.key !== "background-grain" && event.key !== null) return;
+      try {
+        if (event.storageArea !== localStorage) return;
+      } catch {
+        return;
+      }
+      apply(event.newValue !== "off");
+    });
+    button.hidden = false;
+  }
+</script>

@@ -51,21 +51,23 @@ body {
 :root {
   color-scheme: light dark;
   --radius: 0.625rem;
-  --border: #cbd5e1;
+  /* 生成り紙のような背景色とザラつき（SVGノイズ）を重ねる */
+  --border: #cfc6b5;
   --ring: #2563eb;
-  --code-background: #f1f5f9;
+  --code-background: #e2dbcc;
   --link-hover: #1d4ed8;
   --theme-moon: block;
   --theme-sun: none;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted-foreground: #526176;
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --background: #ebe5d8;
+  --background-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  --foreground: #2f2b26;
+  --primary: #2f2b26;
+  --primary-foreground: #f5f1e8;
+  --secondary: #e2dbcc;
+  --secondary-foreground: #2f2b26;
+  --muted-foreground: #5f584e;
+  --accent: #ddd5c4;
+  --accent-foreground: #2f2b26;
   --link-color: oklch(0.488 0.243 264.376);
 }
 
@@ -80,20 +82,21 @@ body {
 
   @variant dark {
     --theme: dark;
-    --background: #151b26;
-    --foreground: #e2e8f0;
-    --primary: #e2e8f0;
-    --primary-foreground: #151b26;
-    --secondary: #242e3e;
-    --secondary-foreground: #e2e8f0;
-    --muted-foreground: #a8b5c8;
-    --accent: #29364a;
-    --accent-foreground: #f1f5f9;
-    --border: #4b5b72;
+    --background: #1f1d1a;
+    --background-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 0.17 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    --foreground: #ece6da;
+    --primary: #ece6da;
+    --primary-foreground: #1f1d1a;
+    --secondary: #2b2824;
+    --secondary-foreground: #ece6da;
+    --muted-foreground: #b3aa9a;
+    --accent: #36322c;
+    --accent-foreground: #f5f1e8;
+    --border: #4a453d;
     --ring: #93c5fd;
     --link-color: #93c5fd;
     --link-hover: #bfdbfe;
-    --code-background: #283447;
+    --code-background: #2b2824;
     --theme-moon: none;
     --theme-sun: block;
   }
@@ -115,6 +118,17 @@ body {
 .theme-toggle:not([hidden]) {
   display: inline-flex;
 }
+.grain-toggle:not([hidden]) {
+  display: inline-flex;
+}
+/* ザラつき背景がオフのときは単色背景にし、アイコンに斜線を出す。 */
+:root[data-grain="off"] body {
+  background-image: none;
+}
+.grain-toggle[aria-pressed="true"] .grain-off-slash {
+  display: none;
+}
+
 .theme-moon {
   display: var(--theme-moon);
 }
@@ -128,6 +142,7 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+    background-image: var(--background-grain);
   }
 }
 
@@ -309,6 +324,7 @@ body {
 @media (forced-colors: active) {
   :root {
     --background: Canvas;
+    --background-grain: none;
     --foreground: CanvasText;
     --muted-foreground: CanvasText;
     --border: CanvasText;
